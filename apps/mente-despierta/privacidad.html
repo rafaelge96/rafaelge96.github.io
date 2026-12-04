@@ -21,9 +21,11 @@
   <p class="updated">Última actualización: <span id="updated">20/10/2026</span></p>
 
   <p class="note">
-    Mente Despierta funciona <strong>sin conexión</strong> y <strong>no recopila ningún dato personal</strong>.
-    Tu nombre, tus partidas, tu racha y tus ajustes se guardan únicamente en tu dispositivo. Solo si usas
-    Google Play Juegos o Game Center, tus logros y resultados se envían a esos servicios (ver el apartado 4).
+    Mente Despierta funciona <strong>sin cuenta</strong> y <strong>no recopila datos personales</strong>. Tu nombre,
+    tus partidas, tu racha, tu informe semanal y tus ajustes se guardan únicamente en tu dispositivo. La aplicación
+    solo se conecta a internet para leer su configuración, comprobar el Premium de cortesía y sumar unos contadores
+    anónimos de uso (apartado 3), y, si los usas, para enviar tus logros a Google Play Juegos o Game Center
+    (apartado 5).
   </p>
 
   <h2>1. Responsable</h2>
@@ -34,21 +36,48 @@
 
   <h2>2. Qué datos recopilamos</h2>
   <p>
-    <strong>Ninguno.</strong> Mente Despierta no tiene servidores ni cuentas de usuario, y no recopila ni comparte
-    datos personales (los logros que envía a Google Play Juegos o a Game Center, si los usas, se explican en el apartado 4). El nombre con el que te saluda (si decides escribirlo), el historial de partidas, la
-    racha y los ajustes se guardan y se procesan <strong>exclusivamente en tu dispositivo</strong>.
+    <strong>Ningún dato personal.</strong> Mente Despierta no tiene cuentas de usuario. El nombre con el que te saluda
+    (si decides escribirlo), el historial de partidas, la racha, el informe semanal y los ajustes se guardan y se
+    procesan <strong>exclusivamente en tu dispositivo</strong> y nunca se envían a nuestros servidores.
   </p>
 
-  <h2>3. Sin analítica ni publicidad</h2>
+  <h2>3. Las conexiones de la aplicación</h2>
+  <p>
+    Para esto, la aplicación usa una base de datos de <strong>Google Firebase</strong> (Cloud Firestore, alojada en
+    la Unión Europea), que Google presta como encargado del tratamiento según sus
+    <a href="https://firebase.google.com/support/privacy">condiciones de privacidad</a>. Como en cualquier conexión
+    a internet, Google recibe datos técnicos de la conexión, como la dirección IP, para poder responder; nosotros
+    no los recibimos.
+  </p>
   <ul>
-    <li>No usamos servicios de analítica ni de registro de errores propios.</li>
+    <li><strong>Configuración.</strong> Al abrirse, la aplicación lee un documento público con sus ajustes (por
+      ejemplo, las temporadas de las sopas de letras o un aviso para la pantalla Hoy). No envía ningún dato tuyo.</li>
+    <li><strong>Premium de cortesía.</strong> En Ajustes › Acerca de verás un <strong>código de soporte</strong>
+      (MD-…). Sale de tu identificador de jugador de Google Play Juegos o Game Center o, si no los usas, de un
+      identificador aleatorio que la aplicación crea al instalarse. Al abrirse, la aplicación pregunta si ese
+      código tiene Premium de cortesía; la consulta lleva el código y el identificador del que sale, pero no los
+      guardamos: un código solo queda en nuestra base de datos si tú nos lo das para recibir Premium de cortesía.</li>
+    <li><strong>Contadores anónimos de uso.</strong> Para saber qué funciona, la aplicación suma 1 a unos contadores
+      mensuales cuando se da un paso del recorrido, como terminar la bienvenida, completar la primera sesión,
+      abrir la pantalla de Premium, empezar la prueba, comprar, compartir el informe o añadir el widget. Cada
+      contador guarda solo un número total por mes, paso y plataforma (Android o iOS): sin identificadores, sin la
+      hora ni nada que lo relacione contigo, y cada dispositivo suma como mucho una vez al mes en cada uno.</li>
+  </ul>
+  <p>
+    La base legal es nuestro interés legítimo en que la aplicación funcione y en mejorarla. Sin conexión, la
+    aplicación funciona igual: usa la última configuración guardada y envía los contadores más tarde.
+  </p>
+
+  <h2>4. Sin publicidad ni seguimiento</h2>
+  <ul>
+    <li>No usamos servicios de analítica ni de registro de errores, más allá de los contadores anónimos del apartado 3.</li>
     <li>No usamos cookies, identificadores publicitarios ni herramientas de seguimiento.</li>
     <li>No mostramos publicidad.</li>
     <li>Los juegos se generan y se juegan en el propio dispositivo; no enviamos tu contenido a ningún servidor.</li>
-    <li>Aparte de lo que se explica en el apartado 4, no compartimos información con nadie.</li>
+    <li>No vendemos ni compartimos información con nadie para fines comerciales.</li>
   </ul>
 
-  <h2>4. Logros y clasificaciones (Google Play Juegos y Game Center)</h2>
+  <h2>5. Logros y clasificaciones (Google Play Juegos y Game Center)</h2>
   <p>
     La aplicación tiene logros y clasificaciones. Si en tu dispositivo has iniciado sesión en
     <strong>Google Play Juegos</strong> (Android) o en <strong>Game Center</strong> (iPhone y iPad), la aplicación les
@@ -66,39 +95,49 @@
     explica en <a href="eliminar-datos.html">Eliminar tus datos</a>.
   </p>
 
-  <h2>5. Permisos que puede pedir la app</h2>
+  <h2>6. El informe semanal y el widget</h2>
+  <p>
+    El informe de tu semana se prepara en tu dispositivo. Solo sale de él si tú lo compartes, con la aplicación que
+    elijas (WhatsApp, correo…) y con quien elijas; nosotros no lo recibimos. El widget de la pantalla de inicio
+    muestra los datos de tu dispositivo y no envía nada.
+  </p>
+
+  <h2>7. Permisos que puede pedir la app</h2>
   <ul>
-    <li><strong>Notificaciones:</strong> solo si activas el recordatorio diario, para avisarte de tu sesión de juegos a
-      la hora que elijas. Puedes cambiar la hora o desactivarlo en Ajustes.</li>
+    <li><strong>Notificaciones:</strong> para el aviso diario de tu sesión, a la hora que elijas, y, si empiezas la
+      prueba de Premium, para avisarte 2 días antes de que acabe. Puedes cambiarlo o desactivarlo en Ajustes.</li>
     <li><strong>Vibración:</strong> para marcar los aciertos y los fallos. Se puede desactivar en Ajustes.</li>
   </ul>
 
-  <h2>6. Compras y suscripción</h2>
+  <h2>8. Compras</h2>
   <p>
-    La sesión diaria de juegos es gratuita. La suscripción opcional <strong>Premium</strong> (mensual o anual) permite
-    jugar sin límite de partidas. El pago lo gestionan por completo <strong>Google Play</strong> o la
-    <strong>App Store</strong> de Apple con tu cuenta en esas tiendas: nosotros no recibimos ni guardamos tus datos de
-    pago. La aplicación solo consulta a la tienda si la suscripción está activa. Puedes cancelarla en cualquier momento
-    desde los ajustes de suscripciones de tu tienda.
+    La sesión diaria de juegos es gratuita. <strong>Premium</strong> es opcional (suscripción o pago único). El pago lo
+    gestionan por completo <strong>Google Play</strong> o la <strong>App Store</strong> de Apple con tu cuenta en esas
+    tiendas: nosotros no recibimos ni guardamos tus datos de pago. La aplicación solo consulta a la tienda si tienes
+    Premium, de qué tipo y hasta cuándo, también si te llega por En familia de Apple. Puedes cancelar una suscripción
+    en cualquier momento desde los ajustes de suscripciones de tu tienda.
   </p>
 
-  <h2>7. Almacenamiento y copias de seguridad</h2>
+  <h2>9. Almacenamiento y copias de seguridad</h2>
   <p>
     Tus datos se guardan solo en tu teléfono y, si tienes activadas las copias de seguridad del sistema (Google o
     iCloud), pueden incluirse en ellas como el resto de tus aplicaciones. Al desinstalar Mente Despierta se eliminan
-    automáticamente todos los datos locales.
+    automáticamente todos los datos locales. Los contadores anónimos no se pueden relacionar contigo, así que no
+    dependen de que tengas la aplicación.
   </p>
 
-  <h2>8. Menores</h2>
-  <p>Mente Despierta es apta para todas las edades. No está dirigida específicamente a menores y no recopila datos de ninguna persona.</p>
+  <h2>10. Menores</h2>
+  <p>Mente Despierta es apta para todas las edades. No está dirigida específicamente a menores y no recopila datos personales de nadie.</p>
 
-  <h2>9. Tus derechos</h2>
+  <h2>11. Tus derechos</h2>
   <p>
-    Como no tratamos datos personales fuera de tu dispositivo, no hay información tuya en nuestro poder. Para cualquier
-    duda sobre privacidad puedes escribir a <a href="mailto:rgescobar.studios@gmail.com">rgescobar.studios@gmail.com</a>.
+    Como no tratamos datos personales tuyos fuera de tu dispositivo, normalmente no hay información tuya en nuestro
+    poder. Si nos diste tu código de soporte, puedes pedirnos que lo borremos. Para cualquier duda o para ejercer tus
+    derechos, escribe a <a href="mailto:rgescobar.studios@gmail.com">rgescobar.studios@gmail.com</a>. También puedes
+    reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es/">aepd.es</a>).
   </p>
 
-  <h2>10. Cambios en esta política</h2>
+  <h2>12. Cambios en esta política</h2>
   <p>Si en el futuro modificamos esta política, publicaremos los cambios en esta misma página y actualizaremos la fecha.</p>
 </article>
 

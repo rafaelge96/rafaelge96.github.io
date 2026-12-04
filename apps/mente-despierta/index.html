@@ -3,168 +3,648 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mente Despierta — Juegos para la mente, con letra grande</title>
-<meta name="description" content="Sopa de letras, parejas, refranes, cuentas y ordena las letras: tres juegos al día para mantener la mente activa, con letra grande y niveles sin fin." />
-<meta property="og:title" content="Mente Despierta — Juegos para la mente" />
-<meta property="og:description" content="Tres juegos al día para mantener la mente activa, con letra grande." />
-<meta property="og:image" content="https://rafaelge96.github.io/assets/apps/mente-despierta/01-hoy.jpg" />
+<!--
+  Mente Despierta 1.2.0 · página de la app (es y en en la misma URL).
+  Se publica el día del envío (M12). Antes del push, en este orden:
+  1. Capturas y portada del vídeo definitivas con scripts/gen_mente_despierta_web.py
+     (mismos nombres y proporciones; ninguna con la banda PROVISIONAL) y después --og.
+  2. Recortes de la versión (PLAN.md §7): si no llegó el widget o la sesión extra, quitar
+     su tarjeta en «Novedades» y en Premium, en los dos idiomas.
+  3. «Para siempre»: el bloque .plan.siempre se queda con hidden mientras el interruptor
+     vitalicioVisible esté apagado (y fuera de JSON-LD).
+  4. Vídeo: id de YouTube (oculto) en data-video de cada idioma y quitar hidden de #video,
+     solo con el sí de Rafael al vídeo.
+  5. Textos iguales que tiendas/1.2.0/ (apps-tiendas).
+-->
+<title>Mente Despierta: juegos de memoria con letra grande</title>
+<meta name="description" content="Sopa de letras, parejas, refranes, cuentas y ordena las letras: una sesión de tres juegos al día, gratis, para mantener la mente activa. Letra grande, sin anuncios y sin prisas. Con widget e informe semanal para la familia." />
+<meta name="theme-color" content="#3f33c0" />
+<link rel="canonical" href="https://rafaelge96.github.io/apps/mente-despierta/" />
+<link rel="alternate" hreflang="es" href="https://rafaelge96.github.io/apps/mente-despierta/" />
+<link rel="alternate" hreflang="en" href="https://rafaelge96.github.io/apps/mente-despierta/?lang=en" />
+<link rel="alternate" hreflang="x-default" href="https://rafaelge96.github.io/apps/mente-despierta/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:site_name" content="RGE Studios" />
+<meta property="og:url" content="https://rafaelge96.github.io/apps/mente-despierta/" />
+<meta property="og:title" content="Mente Despierta: tres juegos al día para mantener la mente activa" />
+<meta property="og:description" content="Sopa de letras, parejas, refranes, cuentas y ordena las letras, con letra grande y sin anuncios. La sesión diaria es gratis." />
+<meta property="og:image" content="https://rafaelge96.github.io/apps/mente-despierta/img/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="apple-itunes-app" content="app-id=6823612463" />
 <link rel="icon" type="image/png" href="../../assets/apps/mente-despierta.png" />
 <link rel="apple-touch-icon" href="../../assets/apps/mente-despierta.png" />
+<link rel="preload" href="fuentes/lexend.ttf" as="font" type="font/ttf" crossorigin />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Mente Despierta",
+  "alternateName": ["Mente Despierta: Letra Grande", "Mente Despierta: Brain Games"],
+  "url": "https://rafaelge96.github.io/apps/mente-despierta/",
+  "image": "https://rafaelge96.github.io/apps/mente-despierta/img/og.jpg",
+  "applicationCategory": "GameApplication",
+  "applicationSubCategory": "Puzzle",
+  "operatingSystem": "Android, iOS, iPadOS",
+  "inLanguage": ["es", "en"],
+  "author": { "@type": "Person", "name": "Rafael González Escobar" },
+  "offers": [
+    { "@type": "Offer", "name": "Mente Despierta", "price": "0", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Premium anual", "price": "29.99", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Premium mensual", "price": "4.99", "priceCurrency": "EUR" }
+  ],
+  "sameAs": [
+    "https://play.google.com/store/apps/details?id=com.rafaelge.mentedespierta",
+    "https://apps.apple.com/es/app/id6823612463"
+  ]
+}
+</script>
+<script>
+  // Idioma: ?lang=es|en manda; si no, la última elección; si no, el del navegador
+  // (como la app: es, ca, gl y eu ven el español; el resto, el inglés).
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var guardado = null;
+    try { guardado = localStorage.getItem('md-idioma'); } catch (e) {}
+    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').toLowerCase().slice(0, 2);
+    var idioma = q === 'es' || q === 'en' ? q : guardado || (['es', 'ca', 'gl', 'eu'].indexOf(nav) >= 0 ? 'es' : 'en');
+    document.documentElement.setAttribute('data-idioma', idioma);
+    document.documentElement.lang = idioma;
+  })();
+</script>
 <style>
+  @font-face {
+    font-family: Lexend; font-weight: 100 900; font-display: swap;
+    src: url(fuentes/lexend.ttf) format("truetype");
+  }
   :root {
-    --indigo: #3f33c0;
-    --violeta: #7b3fb8;
-    --alba: #d9532a;
-    --oro: #ffd25e;
+    /* Identidad «Índigo y amanecer» (tokens de la app). La cabecera no cambia con el tema. */
+    --cielo1: #3f33c0;
+    --cielo2: #7b3fb8;
+    --cielo3: #c2410c;
+    --sello: #ffd25e;
     --crema: #fff4e8;
+    --primario: #4338ca;
+    --fondo: #ffffff;
+    --superficie: #f6f6fb;
+    --tarjeta: #ffffff;
     --tinta: #181a2e;
     --suave: #4a4d63;
-    --linea: #e6e1f2;
-    --max: 1040px;
+    --linea: #d6d7e4;
+    --enlace: #4338ca;
+    --sombra: rgba(24, 26, 46, .16);
+    --max: 1100px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #11121c;
+      --superficie: #181a28;
+      --tarjeta: #1f2131;
+      --tinta: #ecebf5;
+      --suave: #b6b8cc;
+      --linea: #33364a;
+      --enlace: #b3adff;
+      --sombra: rgba(0, 0, 0, .45);
+    }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: #fff;
-    color: var(--tinta);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 18px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--fondo); color: var(--tinta);
+    font-family: Lexend, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--indigo); }
+  a { color: var(--enlace); }
+  img { max-width: 100%; height: auto; display: block; }
+  p, ul { margin: 0; }
+  .ancho { max-width: var(--max); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 
-  .cielo {
-    background: linear-gradient(180deg, var(--indigo) 0%, var(--violeta) 55%, var(--alba) 100%);
-    color: #fff;
+  /* Un idioma visible cada vez (sin JavaScript, el español) */
+  html[data-idioma="en"] .pagina[data-idioma="es"] { display: none; }
+  html[data-idioma="en"] .pagina[data-idioma="en"] { display: block; }
+
+  /* ───────── Cabecera ───────── */
+  .cielo { background: linear-gradient(180deg, var(--cielo1) 0%, var(--cielo2) 55%, var(--cielo3) 100%); color: #fff; }
+  .barra { display: flex; justify-content: flex-end; padding-top: 18px; }
+  .idioma {
+    color: #fff; text-decoration: none; font-size: 15px; font-weight: 600;
+    border: 1px solid rgba(255,255,255,.55); border-radius: 999px; padding: 6px 14px;
   }
-  .portada {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 56px 24px 72px;
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 40px;
-    align-items: center;
-  }
+  .idioma:hover, .idioma:focus-visible { background: rgba(255,255,255,.15); }
+  .portada { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; padding-top: 28px; padding-bottom: 76px; }
   .marca { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
   .marca img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 8px 24px rgba(20, 10, 60, .35); }
-  .marca span { font-weight: 700; font-size: 22px; letter-spacing: .01em; }
-  h1 { font-size: 46px; line-height: 1.1; margin: 0 0 16px; font-weight: 800; letter-spacing: -.01em; }
-  .lema { font-size: 21px; color: var(--crema); margin: 0 0 22px; max-width: 32ch; }
-  .filete { width: 64px; height: 6px; border-radius: 3px; background: var(--oro); margin: 0 0 22px; }
+  .marca span { font-weight: 600; font-size: 22px; }
+  h1 { font-size: 48px; line-height: 1.08; margin: 0 0 18px; font-weight: 700; letter-spacing: -.02em; }
+  .filete { width: 64px; height: 6px; border-radius: 3px; background: var(--sello); margin: 0 0 22px; }
+  .lema { font-size: 21px; color: var(--crema); margin: 0 0 24px; max-width: 34ch; }
   .tiendas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .tiendas img { height: 54px; display: block; }
-  .nota { font-size: 15px; color: var(--crema); opacity: .9; margin-top: 14px; }
+  .tiendas img { height: 54px; width: auto; }
+  .nota { font-size: 15px; color: var(--crema); margin-top: 16px; max-width: 46ch; }
 
-  .capturas { display: flex; gap: 16px; justify-content: center; }
-  .capturas img {
-    width: 31%;
-    max-width: 210px;
-    border-radius: 22px;
-    box-shadow: 0 16px 40px rgba(20, 10, 60, .4);
+  /* Marcos de aparato: las capturas van crudas, con proporción fija */
+  .movil { border-radius: 34px; padding: 6px; background: #0d0c18; box-shadow: 0 0 0 1px rgba(255,210,94,.25), 0 22px 54px rgba(20,10,60,.4); }
+  .movil img { border-radius: 28px; width: 100%; aspect-ratio: 603 / 1311; object-fit: cover; }
+  .tableta { border-radius: 24px; padding: 9px; background: #0d0c18; box-shadow: 0 0 0 1px rgba(255,210,94,.2), 0 22px 54px var(--sombra); }
+  .tableta img { border-radius: 15px; width: 100%; aspect-ratio: 1600 / 1000; object-fit: cover; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .trio .movil:nth-child(2) { transform: translateY(-20px); }
+
+  /* ───────── Bloques ───────── */
+  .bloque { padding-top: 72px; padding-bottom: 72px; }
+  .banda { background: var(--superficie); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .rotulo { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cielo3); margin-bottom: 8px; }
+  @media (prefers-color-scheme: dark) { .rotulo { color: #ff9a6b; } }
+  h2 { font-size: 34px; line-height: 1.15; margin: 0 0 14px; font-weight: 700; letter-spacing: -.01em; }
+  h3.sub { font-size: 22px; font-weight: 600; margin: 44px 0 18px; }
+  .entrada { color: var(--suave); max-width: 62ch; font-size: 19px; }
+  .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .dos .movil { max-width: 300px; margin: 0 auto; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 32px; padding: 0; list-style: none; }
+  .chips li { padding: 8px 16px; border-radius: 999px; color: #fff; font-weight: 600; font-size: 16px; }
+  .rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 32px; padding: 0; list-style: none; }
+  .rejilla li { background: var(--tarjeta); border: 1px solid var(--linea); border-top: 4px solid var(--c, var(--primario)); border-radius: 20px; padding: 22px; }
+  .rejilla b { display: block; font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+  .rejilla p { color: var(--suave); font-size: 16px; }
+  .lista { margin: 22px 0 0; padding: 0; list-style: none; }
+  .lista li { position: relative; padding-left: 28px; margin-bottom: 10px; }
+  .lista li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 10px; height: 10px; border-radius: 50%; background: var(--sello); box-shadow: 0 0 0 2px var(--cielo3); }
+
+  /* Premium */
+  .planes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+  .plan { position: relative; background: var(--tarjeta); border: 1.5px solid var(--linea); border-radius: 20px; padding: 18px 20px; }
+  .plan.elegido { border-color: var(--primario); box-shadow: 0 0 0 3px rgba(67,56,202,.15); }
+  .plan .nombre { font-weight: 600; font-size: 17px; }
+  .plan .sello { position: absolute; top: -12px; right: 16px; background: var(--sello); color: #2a2390; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .plan .importe { font-size: 30px; font-weight: 700; line-height: 1.2; margin-top: 4px; }
+  .plan .importe small { font-size: 16px; font-weight: 500; color: var(--suave); }
+  .plan .detalle { font-size: 15px; color: var(--suave); margin-top: 4px; }
+  .legal { font-size: 14px; color: var(--suave); margin-top: 22px; max-width: 70ch; }
+  .caja { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 20px; padding: 22px; margin-top: 24px; font-size: 16px; color: var(--suave); }
+  .caja b { color: var(--tinta); }
+
+  /* Capturas */
+  .galeria { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin: 0; }
+  .galeria.tabletas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  figure { margin: 0; }
+  figcaption { font-size: 15px; color: var(--suave); text-align: center; margin-top: 10px; }
+
+  /* Vídeo: el reproductor solo se carga al pulsar */
+  .video { position: relative; display: block; width: 100%; max-width: 860px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #0d0c18; box-shadow: 0 22px 54px var(--sombra); cursor: pointer; margin-top: 28px; }
+  .video img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video .play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--sello); box-shadow: 0 0 0 10px rgba(255,210,94,.3), 0 10px 30px rgba(0,0,0,.4); }
+  .video .play::after { content: ""; position: absolute; left: 34px; top: 26px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #2a2390; }
+
+  .aviso { font-size: 15px; color: var(--suave); }
+  .cierre { text-align: center; }
+  .cierre .tiendas { justify-content: center; margin-top: 22px; }
+  footer { background: var(--superficie); border-top: 1px solid var(--linea); }
+  footer .ancho { display: flex; flex-wrap: wrap; gap: 10px 28px; padding-top: 28px; padding-bottom: 40px; font-size: 15px; color: var(--suave); }
+
+  @media (max-width: 1000px) {
+    .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  .capturas img:nth-child(2) { transform: translateY(-18px); }
-
-  section.bloque { max-width: var(--max); margin: 0 auto; padding: 64px 24px; }
-  h2 { font-size: 32px; line-height: 1.2; margin: 0 0 28px; }
-  .ventajas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .ventaja {
-    background: #faf8ff;
-    border: 1px solid var(--linea);
-    border-radius: 20px;
-    padding: 22px;
+  @media (max-width: 860px) {
+    .portada, .dos { grid-template-columns: 1fr; }
+    .portada { padding-top: 16px; gap: 36px; }
+    h1 { font-size: 38px; }
+    h2 { font-size: 28px; }
+    .rejilla, .galeria.tabletas { grid-template-columns: 1fr; }
+    .dos .movil { max-width: 260px; }
+    .dos .movil.antes { order: 2; }
   }
-  .ventaja b { display: block; font-size: 19px; margin-bottom: 6px; }
-  .ventaja p { margin: 0; color: var(--suave); font-size: 16px; }
-  .juegos { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; }
-  .juegos li { padding: 8px 16px; border-radius: 999px; color: #fff; font-weight: 600; font-size: 16px; }
-
-  .aviso { font-size: 15px; color: var(--suave); border-top: 1px solid var(--linea); padding-top: 22px; }
-  footer { background: #faf8ff; border-top: 1px solid var(--linea); }
-  footer div {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 28px 24px 40px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 28px;
-    font-size: 15px;
-    color: var(--suave);
-  }
-
-  @media (max-width: 820px) {
-    .portada { grid-template-columns: 1fr; padding-top: 36px; }
-    h1 { font-size: 36px; }
-    .ventajas { grid-template-columns: 1fr; }
+  @media (max-width: 520px) {
+    .ancho { padding-left: 18px; padding-right: 18px; }
+    .bloque { padding-top: 56px; padding-bottom: 56px; }
+    .trio { gap: 10px; }
+    .trio .movil, .galeria .movil { border-radius: 20px; padding: 4px; }
+    .trio .movil img, .galeria .movil img { border-radius: 16px; }
+    .trio .movil:nth-child(2) { transform: translateY(-10px); }
+    .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .planes { grid-template-columns: 1fr; }
+    .tableta { border-radius: 16px; padding: 6px; }
+    .tableta img { border-radius: 11px; }
   }
 </style>
 </head>
 <body>
+
+<!-- ═══════════════════════════════ ESPAÑOL ═══════════════════════════════ -->
+<div class="pagina" data-idioma="es">
 <header class="cielo">
-  <div class="portada">
+  <div class="barra ancho"><a class="idioma" href="?lang=en" hreflang="en" lang="en" data-cambia="en">English</a></div>
+  <div class="portada ancho">
     <div>
       <div class="marca">
-        <img src="../../assets/apps/mente-despierta.png" alt="Icono de Mente Despierta" />
+        <img src="../../assets/apps/mente-despierta.png" alt="Icono de Mente Despierta" width="72" height="72" />
         <span>Mente Despierta</span>
       </div>
       <h1>Tres juegos al día para mantener la mente activa</h1>
       <div class="filete"></div>
-      <p class="lema">Sopa de letras, parejas, refranes, cuentas y ordena las letras. Con letra grande, sin anuncios y a tu ritmo.</p>
+      <p class="lema">Unos minutos al día de juegos sencillos: palabras, memoria, refranes y cuentas de siempre. Sin prisas, sin anuncios y con letra grande.</p>
       <div class="tiendas">
-        <a href="https://play.google.com/store/apps/details?id=com.rafaelge.mentedespierta"><img src="../../assets/badges/google-play.png" alt="Disponible en Google Play" /></a>
-        <a href="https://apps.apple.com/es/app/id6823612463"><img src="../../assets/badges/app-store.svg" alt="Descárgalo en el App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=com.rafaelge.mentedespierta"><img src="../../assets/badges/google-play.png" alt="Disponible en Google Play" width="404" height="120" /></a>
+        <a href="https://apps.apple.com/es/app/id6823612463"><img src="../../assets/badges/app-store.svg" alt="Descárgalo en el App Store" width="162" height="54" /></a>
       </div>
-      <p class="nota">Para móvil y tablet, en Android, iPhone y iPad.</p>
+      <p class="nota">La sesión diaria es gratis siempre. Para móvil, tableta y plegable, en Android, iPhone y iPad. En español e inglés.</p>
     </div>
-    <div class="capturas">
-      <img src="../../assets/apps/mente-despierta/01-hoy.jpg" alt="La sesión de hoy con tres juegos" />
-      <img src="../../assets/apps/mente-despierta/04-sopa.jpg" alt="Sopa de letras con palabras encontradas" />
-      <img src="../../assets/apps/mente-despierta/06-refranes.jpg" alt="Un refrán acertado" />
+    <div class="trio">
+      <div class="movil"><img src="img/movil-01-hoy.jpg" alt="Hoy: la sesión con tres juegos y la racha de la semana" width="603" height="1311" /></div>
+      <div class="movil"><img src="img/movil-02-sopa.jpg" alt="Una sopa de letras con letra grande" width="603" height="1311" /></div>
+      <div class="movil"><img src="img/movil-04-informe.jpg" alt="El informe de la semana, listo para compartir" width="603" height="1311" /></div>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="bloque">
+  <section class="bloque ancho" id="juegos">
+    <p class="rotulo">Qué es</p>
     <h2>Cinco juegos de siempre</h2>
-    <ul class="juegos">
+    <p class="entrada">Cada día te espera una sesión de tres juegos cortos, distintos cada día. Juega a tu ritmo, mira cómo vas y suma días.</p>
+    <ul class="chips">
       <li style="background:#2563eb">Sopa de letras</li>
       <li style="background:#7c3aed">Parejas</li>
-      <li style="background:#c2570c">Refranes</li>
-      <li style="background:#059669">Cuentas del día</li>
-      <li style="background:#e11d48">Ordena las letras</li>
+      <li style="background:#b45309">Refranes</li>
+      <li style="background:#047857">Cuentas del día</li>
+      <li style="background:#be123c">Ordena las letras</li>
     </ul>
-    <div class="ventajas">
-      <div class="ventaja"><b>Una sesión diaria, gratis</b><p>Cada día te esperan tres juegos distintos. La sesión diaria es gratuita siempre.</p></div>
-      <div class="ventaja"><b>Letra tan grande como quieras</b><p>Ocho tamaños de letra, botones grandes y colores claros, en móvil y en tablet.</p></div>
-      <div class="ventaja"><b>Niveles sin fin</b><p>Treinta grados de dificultad que suben despacio y contenido que no se repite.</p></div>
-      <div class="ventaja"><b>Más de 300 refranes</b><p>Completa los refranes de toda la vida y descubre lo que quieren decir.</p></div>
-      <div class="ventaja"><b>Rachas y logros</b><p>Suma días seguidos, celebra cada nivel y consigue logros en Google Play Juegos y Game Center.</p></div>
-      <div class="ventaja"><b>Sin conexión y sin cuenta</b><p>Funciona sin internet y tu progreso se queda en tu dispositivo.</p></div>
+    <ul class="rejilla">
+      <li style="--c:#2563eb"><b>Una sesión diaria, gratis</b><p>Tres juegos distintos cada día. La sesión diaria es gratis siempre, pagues o no.</p></li>
+      <li style="--c:#7c3aed"><b>Letra tan grande como quieras</b><p>Agranda la letra en Ajustes. Botones amplios, buen contraste y modo oscuro.</p></li>
+      <li style="--c:#b45309"><b>Niveles sin fin</b><p>Treinta grados de dificultad que suben despacio y contenido que no se repite.</p></li>
+      <li style="--c:#047857"><b>Más de 300 refranes</b><p>Completa los refranes de toda la vida y descubre lo que quieren decir.</p></li>
+      <li style="--c:#be123c"><b>Sin cronómetros que agobien</b><p>Aquí se juega con calma. Ganas hasta tres estrellas en cada nivel.</p></li>
+      <li style="--c:#4338ca"><b>Sin conexión y sin cuenta</b><p>Funciona sin internet y tu progreso se queda en tu dispositivo.</p></li>
+    </ul>
+  </section>
+
+  <section class="banda" id="novedades">
+    <div class="bloque ancho">
+      <p class="rotulo">Versión 1.2</p>
+      <h2>Novedades</h2>
+      <p class="entrada">Más motivos para volver cada día, sin prisas ni avisos que presionen.</p>
+      <ul class="rejilla">
+        <li style="--c:#4338ca"><b>Tu sesión en la pantalla de inicio</b><p>Con el widget ves los juegos de hoy y tu semana sin abrir la app.</p></li>
+        <li style="--c:#c2410c"><b>Tu semana, para la familia</b><p>Comparte por WhatsApp o por correo cómo te ha ido la semana: días jugados, partidas, estrellas y tu juego favorito.</p></li>
+        <li style="--c:#047857"><b>Una racha sin agobios</b><p>Ves cuántos de los últimos 7 días has jugado. Si un día descansas, no pasa nada: sigues sumando.</p></li>
+        <li style="--c:#7c3aed"><b>Premium, con más</b><p>Ahora incluye una sesión extra de 3 juegos cada día y el tema de la sopa de letras a elegir.</p></li>
+        <li style="--c:#2563eb"><b>Avisos que no molestan</b><p>El aviso diario llega a la hora que elijas, y si ese día ya has jugado, no te avisamos.</p></li>
+        <li style="--c:#be123c"><b>Sopas de Navidad</b><p>Del 1 de diciembre al 6 de enero, las sopas de letras son de Navidad.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section class="bloque">
-    <p class="aviso">
-      Mente Despierta es un pasatiempo para ejercitar la atención, la memoria y el lenguaje. No es un
-      producto sanitario ni sustituye el consejo de un profesional de la salud. Premium es una
-      suscripción opcional (mensual o anual) para jugar sin límite de partidas.
-    </p>
+  <section class="bloque ancho" id="familia">
+    <div class="dos">
+      <div class="movil antes"><img src="img/movil-04-informe.jpg" alt="Tu semana: días jugados, partidas, estrellas, el juego favorito y el refrán de la semana" width="603" height="1311" loading="lazy" /></div>
+      <div>
+        <p class="rotulo">Informe semanal</p>
+        <h2>Tu semana, para la familia</h2>
+        <p class="entrada">Cada semana, Mente Despierta prepara un resumen sencillo para enviarlo a quien quieras.</p>
+        <ul class="lista">
+          <li>Los días que has jugado, las partidas y las estrellas.</li>
+          <li>Tu juego favorito y el refrán de la semana.</li>
+          <li>Se comparte con un toque, por WhatsApp, por correo o como prefieras.</li>
+          <li>Sin cuentas ni servidores: solo sale de tu móvil lo que tú decidas enviar.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda" id="premium">
+    <div class="bloque ancho">
+      <div class="dos">
+        <div>
+          <p class="rotulo">Premium</p>
+          <h2>Juega todo lo que quieras</h2>
+          <p class="entrada">Tu sesión de 3 juegos sigue siendo gratis cada día, y además tienes partidas sueltas gratis. Premium añade todo lo demás.</p>
+          <ul class="lista">
+            <li>Juega sin límite a los cinco juegos.</li>
+            <li>Una sesión extra de 3 juegos cada día.</li>
+            <li>Elige el tema de la sopa de letras entre 38.</li>
+            <li>Repite niveles hasta conseguir las tres estrellas.</li>
+            <li>Y ayudas a mantener la app sin anuncios.</li>
+          </ul>
+          <div class="planes">
+            <div class="plan elegido">
+              <span class="sello">Mejor precio</span>
+              <span class="nombre">Anual</span>
+              <div class="importe">29,99 € <small>al año</small></div>
+              <div class="detalle">7 días gratis · 2,50 € al mes</div>
+            </div>
+            <div class="plan">
+              <span class="nombre">Mensual</span>
+              <div class="importe">4,99 € <small>al mes</small></div>
+              <div class="detalle">Sin prueba gratis</div>
+            </div>
+            <!-- Solo con el interruptor vitalicioVisible encendido: quitar hidden aquí y en inglés. -->
+            <div class="plan siempre" hidden>
+              <span class="nombre">Para siempre</span>
+              <div class="importe">49,99 € <small>una vez</small></div>
+              <div class="detalle">Un solo pago. No se renueva nunca.</div>
+            </div>
+          </div>
+          <div class="caja">
+            <p style="margin-bottom:10px"><b>Cómo funciona</b></p>
+            <ul style="padding-left:20px">
+              <li>Con el plan anual, los 7 primeros días son gratis. Si cancelas antes, no pagas nada, y te avisamos 2 días antes de que acabe la prueba.</li>
+              <li>Después se cobra el plan que elijas y se renueva solo hasta que lo canceles: en Google Play › Pagos y suscripciones, o en el iPhone en Ajustes › tu nombre › Suscripciones.</li>
+              <li>En iPhone y iPad, si usáis En familia de Apple, Premium llega también a tu familia.</li>
+            </ul>
+          </div>
+          <p class="legal">Precios en España con IVA; en otros países, el que marque cada tienda. La prueba de 7 días es del plan anual y solo para quien no la ha tenido antes. La suscripción se renueva sola salvo que la canceles al menos 24 horas antes de que acabe el periodo. Lo cobra Google Play o el App Store. Más en las <a href="terminos.html">condiciones de uso</a>.</p>
+        </div>
+        <div class="movil"><img src="img/movil-06-premium.jpg" alt="La pantalla de Premium con el plan anual elegido" width="603" height="1311" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque ancho" id="capturas">
+    <p class="rotulo">Capturas</p>
+    <h2>Así se ve</h2>
+    <h3 class="sub" style="margin-top:28px">En el móvil</h3>
+    <div class="galeria">
+      <figure><div class="movil"><img src="img/movil-01-hoy.jpg" alt="Hoy, con la sesión de tres juegos" width="603" height="1311" loading="lazy" /></div><figcaption>Hoy</figcaption></figure>
+      <figure><div class="movil"><img src="img/movil-02-sopa.jpg" alt="Sopa de letras" width="603" height="1311" loading="lazy" /></div><figcaption>Sopa de letras</figcaption></figure>
+      <figure><div class="movil"><img src="img/movil-03-parejas.jpg" alt="Parejas" width="603" height="1311" loading="lazy" /></div><figcaption>Parejas</figcaption></figure>
+      <figure><div class="movil"><img src="img/movil-04-informe.jpg" alt="Tu semana, para compartir" width="603" height="1311" loading="lazy" /></div><figcaption>Tu semana</figcaption></figure>
+      <figure><div class="movil"><img src="img/movil-05-widget.jpg" alt="El widget en la pantalla de inicio" width="603" height="1311" loading="lazy" /></div><figcaption>El widget</figcaption></figure>
+      <figure><div class="movil"><img src="img/movil-06-premium.jpg" alt="Premium con sus planes" width="603" height="1311" loading="lazy" /></div><figcaption>Premium</figcaption></figure>
+    </div>
+    <h3 class="sub">En la tableta y el iPad, de lado</h3>
+    <div class="galeria tabletas">
+      <figure><div class="tableta"><img src="img/tableta-01-hoy.jpg" alt="Hoy a dos columnas en una tableta en horizontal" width="1600" height="1000" loading="lazy" /></div><figcaption>Hoy a dos columnas</figcaption></figure>
+      <figure><div class="tableta"><img src="img/tableta-02-sopa.jpg" alt="Sopa de letras en una tableta en horizontal" width="1600" height="1000" loading="lazy" /></div><figcaption>El tablero, grande</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="banda" id="video" hidden>
+    <div class="bloque ancho">
+      <p class="rotulo">Vídeo</p>
+      <h2>Mente Despierta en un minuto</h2>
+      <a class="video" href="https://www.youtube.com/watch?v=ID_VIDEO_ES" data-video="ID_VIDEO_ES" data-titulo="Vídeo de Mente Despierta">
+        <img src="img/video.jpg" alt="" width="1280" height="720" loading="lazy" /><span class="play" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="bloque ancho">
+    <p class="aviso">Mente Despierta es un pasatiempo para ejercitar la atención, la memoria y el lenguaje. No es un producto sanitario ni sustituye el consejo de un profesional de la salud.</p>
+  </section>
+
+  <section class="banda cierre">
+    <div class="bloque ancho">
+      <h2>Tu sesión de hoy te espera</h2>
+      <p class="entrada" style="margin:0 auto">Gratis en Google Play y en el App Store.</p>
+      <div class="tiendas">
+        <a href="https://play.google.com/store/apps/details?id=com.rafaelge.mentedespierta"><img src="../../assets/badges/google-play.png" alt="Disponible en Google Play" width="404" height="120" loading="lazy" /></a>
+        <a href="https://apps.apple.com/es/app/id6823612463"><img src="../../assets/badges/app-store.svg" alt="Descárgalo en el App Store" width="162" height="54" loading="lazy" /></a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <div>
-    <span>© Rafael González Escobar</span>
+  <div class="ancho">
+    <span>© Rafael González Escobar · RGE Studios</span>
     <a href="privacidad.html">Política de privacidad</a>
     <a href="terminos.html">Condiciones de uso</a>
     <a href="eliminar-datos.html">Eliminar tus datos</a>
-    <a href="privacy.html" lang="en">Privacy policy (English)</a>
-    <a href="terms.html" lang="en">Terms of use (English)</a>
     <a href="mailto:rgescobar.studios@gmail.com">Contacto</a>
   </div>
 </footer>
+</div>
+
+<!-- ═══════════════════════════════ ENGLISH ═══════════════════════════════ -->
+<!-- TODO M12: insignias oficiales en inglés (scripts/fetch_badges.sh con «en»); hoy usa las españolas. -->
+<div class="pagina" data-idioma="en" lang="en" hidden>
+<header class="cielo">
+  <div class="barra ancho"><a class="idioma" href="?lang=es" hreflang="es" lang="es" data-cambia="es">Español</a></div>
+  <div class="portada ancho">
+    <div>
+      <div class="marca">
+        <img src="../../assets/apps/mente-despierta.png" alt="Mente Despierta icon" width="72" height="72" />
+        <span>Mente Despierta</span>
+      </div>
+      <h1>Three games a day to keep your mind active</h1>
+      <div class="filete"></div>
+      <p class="lema">A few minutes a day of simple games: words, memory, proverbs and everyday math. No rush, no ads, and large text.</p>
+      <div class="tiendas">
+        <a href="https://play.google.com/store/apps/details?id=com.rafaelge.mentedespierta&amp;hl=en"><img src="../../assets/badges/google-play.png" alt="Get it on Google Play" width="404" height="120" /></a>
+        <a href="https://apps.apple.com/us/app/id6823612463"><img src="../../assets/badges/app-store.svg" alt="Download on the App Store" width="162" height="54" /></a>
+      </div>
+      <p class="nota">The daily session is always free. For phone, tablet and foldable, on Android, iPhone and iPad. In English and Spanish.</p>
+    </div>
+    <div class="trio">
+      <div class="movil"><img src="img/en/movil-01-hoy.jpg" alt="Today: the three-game session and the week's streak" width="603" height="1311" /></div>
+      <div class="movil"><img src="img/en/movil-02-sopa.jpg" alt="A word search with large text" width="603" height="1311" /></div>
+      <div class="movil"><img src="img/en/movil-04-informe.jpg" alt="The weekly report, ready to share" width="603" height="1311" /></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="bloque ancho" id="games">
+    <p class="rotulo">What it is</p>
+    <h2>Five classic games</h2>
+    <p class="entrada">Every day there's a session of three short games waiting for you, different each day. Play at your own pace, see how you're doing and keep adding days.</p>
+    <ul class="chips">
+      <li style="background:#2563eb">Word Search</li>
+      <li style="background:#7c3aed">Matching Pairs</li>
+      <li style="background:#b45309">Proverbs</li>
+      <li style="background:#047857">Everyday Math</li>
+      <li style="background:#be123c">Word Scramble</li>
+    </ul>
+    <ul class="rejilla">
+      <li style="--c:#2563eb"><b>A free daily session</b><p>Three different games every day. The daily session is always free, whether you pay or not.</p></li>
+      <li style="--c:#7c3aed"><b>Text as large as you like</b><p>Make the text bigger in Settings. Large buttons, good contrast and dark mode.</p></li>
+      <li style="--c:#b45309"><b>Endless levels</b><p>Thirty difficulty grades that rise slowly, and content that doesn't repeat.</p></li>
+      <li style="--c:#047857"><b>Classic proverbs</b><p>Complete well-known proverbs and find out what they mean.</p></li>
+      <li style="--c:#be123c"><b>No stressful timers</b><p>Here you play calmly. Earn up to three stars on every level.</p></li>
+      <li style="--c:#4338ca"><b>Offline, no account</b><p>Works without internet, and your progress stays on your device.</p></li>
+    </ul>
+  </section>
+
+  <section class="banda" id="whats-new">
+    <div class="bloque ancho">
+      <p class="rotulo">Version 1.2</p>
+      <h2>What's new</h2>
+      <p class="entrada">More reasons to come back every day, with no rush and no pushy reminders.</p>
+      <ul class="rejilla">
+        <li style="--c:#4338ca"><b>Your session on the home screen</b><p>With the widget you can see today's games and your week without opening the app.</p></li>
+        <li style="--c:#c2410c"><b>Your week, for the family</b><p>Share how your week went by WhatsApp or email: days played, games, stars and your favorite game.</p></li>
+        <li style="--c:#047857"><b>A streak without pressure</b><p>See how many of the last 7 days you've played. If you rest one day, that's fine: you keep adding up.</p></li>
+        <li style="--c:#7c3aed"><b>More in Premium</b><p>It now includes an extra 3-game session every day and word search themes to choose from.</p></li>
+        <li style="--c:#2563eb"><b>Reminders that don't nag</b><p>The daily reminder arrives at the time you choose, and if you've already played that day, we won't send it.</p></li>
+        <li style="--c:#be123c"><b>Christmas word searches</b><p>From December 1 to January 6, the word searches are Christmas themed.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloque ancho" id="family">
+    <div class="dos">
+      <div class="movil antes"><img src="img/en/movil-04-informe.jpg" alt="Your week: days played, games, stars, your favorite game and the proverb of the week" width="603" height="1311" loading="lazy" /></div>
+      <div>
+        <p class="rotulo">Weekly report</p>
+        <h2>Your week, for the family</h2>
+        <p class="entrada">Every week, Mente Despierta prepares a simple summary you can send to anyone you like.</p>
+        <ul class="lista">
+          <li>The days you played, your games and your stars.</li>
+          <li>Your favorite game and the proverb of the week.</li>
+          <li>Share it with one tap, by WhatsApp, email or however you prefer.</li>
+          <li>No accounts and no servers: only what you decide to send leaves your phone.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda" id="premium-en">
+    <div class="bloque ancho">
+      <div class="dos">
+        <div>
+          <p class="rotulo">Premium</p>
+          <h2>Play as much as you like</h2>
+          <p class="entrada">Your 3-game session stays free every day, and you also get some free extra games. Premium adds everything else.</p>
+          <ul class="lista">
+            <li>Unlimited play in all five games.</li>
+            <li>An extra 3-game session every day.</li>
+            <li>Choose your word search theme from 38.</li>
+            <li>Replay levels until you get all three stars.</li>
+            <li>And you help keep the app ad-free.</li>
+          </ul>
+          <div class="planes">
+            <div class="plan elegido">
+              <span class="sello">Best value</span>
+              <span class="nombre">Yearly</span>
+              <div class="importe">$24.99 <small>a year</small></div>
+              <div class="detalle">7 days free · $2.08 a month</div>
+            </div>
+            <div class="plan">
+              <span class="nombre">Monthly</span>
+              <div class="importe">$3.99 <small>a month</small></div>
+              <div class="detalle">No free trial</div>
+            </div>
+            <!-- Only with the vitalicioVisible switch on: remove hidden here and in Spanish. -->
+            <div class="plan siempre" hidden>
+              <span class="nombre">Lifetime</span>
+              <div class="importe">$44.99 <small>once</small></div>
+              <div class="detalle">One payment. It never renews.</div>
+            </div>
+          </div>
+          <div class="caja">
+            <p style="margin-bottom:10px"><b>How it works</b></p>
+            <ul style="padding-left:20px">
+              <li>With the yearly plan, the first 7 days are free. Cancel before then and you pay nothing; we'll remind you 2 days before the trial ends.</li>
+              <li>After that, the plan you choose is charged and renews automatically until you cancel: in Google Play › Payments &amp; subscriptions, or on iPhone in Settings › your name › Subscriptions.</li>
+              <li>On iPhone and iPad, if you use Apple's Family Sharing, your family gets Premium too.</li>
+            </ul>
+          </div>
+          <p class="legal">US prices; in other countries, the price shown by your store. The 7-day trial is for the yearly plan and only for people who haven't had it before. The subscription renews automatically unless cancelled at least 24 hours before the end of the period. Payment is handled by Google Play or the App Store. More in the <a href="terms.html">terms of use</a>.</p>
+        </div>
+        <div class="movil"><img src="img/en/movil-06-premium.jpg" alt="The Premium screen with the yearly plan selected" width="603" height="1311" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque ancho" id="screenshots">
+    <p class="rotulo">Screenshots</p>
+    <h2>How it looks</h2>
+    <h3 class="sub" style="margin-top:28px">On the phone</h3>
+    <div class="galeria">
+      <figure><div class="movil"><img src="img/en/movil-01-hoy.jpg" alt="Today, with the three-game session" width="603" height="1311" loading="lazy" /></div><figcaption>Today</figcaption></figure>
+      <figure><div class="movil"><img src="img/en/movil-02-sopa.jpg" alt="Word search" width="603" height="1311" loading="lazy" /></div><figcaption>Word Search</figcaption></figure>
+      <figure><div class="movil"><img src="img/en/movil-03-parejas.jpg" alt="Matching pairs" width="603" height="1311" loading="lazy" /></div><figcaption>Matching Pairs</figcaption></figure>
+      <figure><div class="movil"><img src="img/en/movil-04-informe.jpg" alt="Your week, ready to share" width="603" height="1311" loading="lazy" /></div><figcaption>Your week</figcaption></figure>
+      <figure><div class="movil"><img src="img/en/movil-05-widget.jpg" alt="The widget on the home screen" width="603" height="1311" loading="lazy" /></div><figcaption>The widget</figcaption></figure>
+      <figure><div class="movil"><img src="img/en/movil-06-premium.jpg" alt="Premium and its plans" width="603" height="1311" loading="lazy" /></div><figcaption>Premium</figcaption></figure>
+    </div>
+    <h3 class="sub">On tablet and iPad, in landscape</h3>
+    <div class="galeria tabletas">
+      <figure><div class="tableta"><img src="img/en/tableta-01-hoy.jpg" alt="Today in two columns on a tablet in landscape" width="1600" height="1000" loading="lazy" /></div><figcaption>Today in two columns</figcaption></figure>
+      <figure><div class="tableta"><img src="img/en/tableta-02-sopa.jpg" alt="Word search on a tablet in landscape" width="1600" height="1000" loading="lazy" /></div><figcaption>A big board</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="banda" id="video-en" hidden>
+    <div class="bloque ancho">
+      <p class="rotulo">Video</p>
+      <h2>Mente Despierta in a minute</h2>
+      <a class="video" href="https://www.youtube.com/watch?v=ID_VIDEO_EN" data-video="ID_VIDEO_EN" data-titulo="Mente Despierta video">
+        <img src="img/en/video.jpg" alt="" width="1280" height="720" loading="lazy" /><span class="play" aria-hidden="true"></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="bloque ancho">
+    <p class="aviso">Mente Despierta is a pastime to exercise attention, memory and language. It is not a medical device and is not a substitute for the advice of a health professional.</p>
+  </section>
+
+  <section class="banda cierre">
+    <div class="bloque ancho">
+      <h2>Today's session is waiting</h2>
+      <p class="entrada" style="margin:0 auto">Free on Google Play and the App Store.</p>
+      <div class="tiendas">
+        <a href="https://play.google.com/store/apps/details?id=com.rafaelge.mentedespierta&amp;hl=en"><img src="../../assets/badges/google-play.png" alt="Get it on Google Play" width="404" height="120" loading="lazy" /></a>
+        <a href="https://apps.apple.com/us/app/id6823612463"><img src="../../assets/badges/app-store.svg" alt="Download on the App Store" width="162" height="54" loading="lazy" /></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <span>© Rafael González Escobar · RGE Studios</span>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of use</a>
+    <a href="delete-data.html">Delete your data</a>
+    <a href="mailto:rgescobar.studios@gmail.com">Contact</a>
+  </div>
+</footer>
+</div>
+
+<script>
+  (function () {
+    // Cambiar de idioma sin recargar y recordar la elección.
+    var textos = {
+      es: { t: 'Mente Despierta: juegos de memoria con letra grande' },
+      en: { t: 'Mente Despierta: brain games with large text' }
+    };
+    function poner(idioma) {
+      document.documentElement.setAttribute('data-idioma', idioma);
+      document.documentElement.lang = idioma;
+      document.title = textos[idioma].t;
+    }
+    poner(document.documentElement.getAttribute('data-idioma') || 'es');
+    document.querySelectorAll('[data-cambia]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var idioma = a.getAttribute('data-cambia');
+        try { localStorage.setItem('md-idioma', idioma); } catch (err) {}
+        history.replaceState(null, '', '?lang=' + idioma + location.hash);
+        poner(idioma);
+        window.scrollTo(0, 0);
+      });
+    });
+    // El reproductor solo se carga al pulsar; sin JavaScript, el enlace abre el vídeo.
+    document.querySelectorAll('.video[data-video]').forEach(function (v) {
+      v.addEventListener('click', function (e) {
+        e.preventDefault();
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-video') + '?autoplay=1&rel=0&playsinline=1';
+        f.title = v.getAttribute('data-titulo');
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        v.replaceChildren(f);
+        v.style.cursor = 'default';
+      });
+    });
+  })();
+</script>
 </body>
 </html>
