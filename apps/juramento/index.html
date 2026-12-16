@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Juramento: examen de ciudadanía americana en español</title>
+<meta name="description" content="Prepare en español la entrevista de ciudadanía de EE. UU.: las 128 preguntas del examen de 2025 con audio, la Parte 9 del N-400, lectura, dictado y la entrevista con voz. Sin cuentas y un solo pago. Guía independiente." />
+<meta name="theme-color" content="#14213D" />
+<link rel="canonical" href="https://rafaelge96.github.io/apps/juramento/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_US" />
+<meta property="og:site_name" content="Rafael González Escobar" />
+<meta property="og:url" content="https://rafaelge96.github.io/apps/juramento/" />
+<meta property="og:title" content="Juramento: examen de ciudadanía en español" />
+<meta property="og:description" content="Las 128 preguntas, el N-400 y la entrevista con voz, en español. Un solo pago, sin cuentas, y su voz no sale del teléfono." />
+<meta property="og:image" content="https://rafaelge96.github.io/apps/juramento/img/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Juramento: las 128 preguntas, el N-400 y la entrevista con voz, en español" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- Al publicarse en el App Store:
+<meta name="apple-itunes-app" content="app-id=6847889000" />
+-->
+<link rel="icon" type="image/png" href="../../assets/apps/juramento.png" />
+<link rel="apple-touch-icon" href="../../assets/apps/juramento.png" />
+<!-- Al publicarse, añadir a este bloque:
+  "downloadUrl": ["https://play.google.com/store/apps/details?id=com.rafaelge.juramento", "https://apps.apple.com/us/app/id6847889000"]
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Juramento: Examen Ciudadanía",
+  "operatingSystem": "Android, iOS, iPadOS",
+  "applicationCategory": "EducationalApplication",
+  "inLanguage": "es",
+  "description": "Guía de estudio independiente para preparar en español la entrevista de naturalización de EE. UU.: las 128 preguntas de cívica de 2025, la Parte 9 del N-400, lectura, dictado y la entrevista con voz.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Rafael González Escobar" },
+  "image": "https://rafaelge96.github.io/apps/juramento/img/og.jpg",
+  "url": "https://rafaelge96.github.io/apps/juramento/"
+}
+</script>
+<style>
+  :root {
+    --tinta: #14213d;
+    --tinta-alta: #20345c;
+    --suave: #3f4b66;
+    --fondo: #f3f6fa;
+    --superficie: #ffffff;
+    --alta: #e4eaf3;
+    --linea: #cbd4e2;
+    --ambar: #ffb703;
+    --ambar-texto: #7a5200;
+    --sello: #0e8f72;
+    --sello-texto: #0a6b55;
+    --sello-contenedor: #d3f0e7;
+    --sobre-barra: #f3f6fa;
+    --sobre-barra-suave: #b9c4d8;
+    --max: 1080px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --tinta: #e9eef6;
+      --suave: #b7c2d5;
+      --fondo: #0b1220;
+      --superficie: #131c2e;
+      --alta: #1c2840;
+      --linea: #2b3852;
+      --ambar-texto: #ffc53d;
+      --sello-texto: #5fddba;
+      --sello-contenedor: #0c3a30;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--superficie);
+    color: var(--tinta);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 19px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--sello-texto); text-underline-offset: 2px; }
+  img { max-width: 100%; height: auto; }
+
+  /* Portada: la barra de tinta del turno, con su perforación */
+  .cabecera { background: linear-gradient(160deg, #20345c 0%, #14213d 60%); color: #f3f6fa; position: relative; }
+  .cabecera::before, .cabecera::after {
+    content: ""; position: absolute; left: 24px; right: 24px; height: 3px;
+    background: repeating-linear-gradient(90deg, #3f5076 0 12px, transparent 12px 24px);
+  }
+  .cabecera::before { top: 18px; }
+  .cabecera::after { bottom: 18px; }
+  .cabecera a { color: #ffc53d; }
+  .portada {
+    max-width: var(--max); margin: 0 auto; padding: 60px 24px 76px;
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center;
+  }
+  .marca { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+  .marca img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+  .marca span { font-weight: 700; font-size: 22px; letter-spacing: .01em; }
+  .marca small { display: block; font-weight: 500; font-size: 15px; color: #b9c4d8; letter-spacing: 0; }
+  h1 { font-size: 46px; line-height: 1.1; margin: 0 0 16px; font-weight: 800; letter-spacing: -.01em; }
+  .lema { font-size: 21px; color: #dfe6f1; margin: 0 0 22px; max-width: 36ch; }
+  .filete { width: 64px; height: 6px; border-radius: 3px; background: var(--ambar); margin: 0 0 22px; }
+  .tiendas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .tiendas .pronto { position: relative; display: block; }
+  .tiendas .pronto img { height: 54px; width: auto; display: block; opacity: .4; filter: grayscale(1); }
+  .tiendas .rotulo {
+    display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--ambar); color: #14213d;
+    font-weight: 700; font-size: 16px; letter-spacing: .02em;
+  }
+  .nota { font-size: 16px; color: #dfe6f1; margin-top: 16px; }
+  .aviso-portada {
+    margin-top: 18px; padding: 12px 16px; border-radius: 16px; border: 1px solid #3f5076;
+    background: rgba(255, 255, 255, .06); font-size: 16px; color: #dfe6f1; max-width: 46ch;
+  }
+
+  .trio { display: flex; gap: 16px; justify-content: center; }
+  .trio img { width: 31%; max-width: 220px; border-radius: 22px; box-shadow: 0 16px 40px rgba(0, 0, 0, .4); }
+  .trio img:nth-child(2) { transform: translateY(-18px); }
+
+  section.bloque { max-width: var(--max); margin: 0 auto; padding: 64px 24px; }
+  .banda { background: var(--fondo); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .banda > .bloque { max-width: var(--max); margin: 0 auto; padding: 64px 24px; }
+  h2 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; }
+  h3.sub { font-size: 22px; margin: 40px 0 16px; }
+  .intro { color: var(--suave); margin: 0 0 28px; max-width: 62ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .chips li { padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 16px; }
+  .chips .c-tinta { background: #14213d; color: #f3f6fa; }
+  .chips .c-ambar { background: #ffb703; color: #14213d; }
+  .chips .c-sello { background: #0a6b55; color: #fff; }
+  .chips .c-alta { background: var(--alta); color: var(--tinta); }
+  .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+  .rejilla li { background: var(--superficie); border: 1px solid var(--linea); border-radius: 22px; padding: 22px; }
+  section.bloque .rejilla li { background: var(--fondo); }
+  .rejilla b { display: block; font-size: 20px; margin-bottom: 6px; }
+  .rejilla p { margin: 0; color: var(--suave); font-size: 17px; }
+  .turno {
+    display: inline-block; font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, monospace; font-size: 15px;
+    font-weight: 600; letter-spacing: .08em; background: #14213d; color: #f3f6fa; padding: 3px 10px; border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .turno em { font-style: normal; color: #ffb703; }
+  .pie-rutas { margin: 24px 0 0; color: var(--suave); font-size: 17px; }
+
+  .galeria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; }
+  .galeria figure, .tabletas figure { margin: 0; }
+  .galeria img { border-radius: 20px; box-shadow: 0 10px 28px rgba(20, 33, 61, .18); border: 1px solid var(--linea); }
+  .tabletas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .tabletas img { border-radius: 14px; box-shadow: 0 10px 28px rgba(20, 33, 61, .18); border: 1px solid var(--linea); }
+  figcaption { font-size: 16px; color: var(--suave); text-align: center; margin-top: 10px; }
+
+  .compras { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
+  .compras ul { margin: 0; padding-left: 20px; }
+  .compras li { margin-bottom: 10px; }
+  .caja { background: var(--superficie); border: 1px solid var(--linea); border-radius: 22px; padding: 22px; font-size: 17px; color: var(--suave); }
+  .caja b { color: var(--tinta); }
+  .precios { list-style: none; padding: 0 !important; margin: 0 0 14px !important; }
+  .precios li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--linea); margin: 0 !important; }
+  .precios li:last-child { border-bottom: 0; }
+  .precios span:last-child { font-weight: 700; color: var(--tinta); white-space: nowrap; }
+
+  .aviso {
+    border-left: 6px solid var(--ambar); background: var(--superficie); border-radius: 0 22px 22px 0; padding: 22px 24px;
+    max-width: 760px;
+  }
+  .aviso p { margin: 0 0 12px; }
+  .aviso p:last-child { margin-bottom: 0; }
+  .fuentes { margin: 20px 0 0; padding-left: 20px; font-size: 17px; color: var(--suave); }
+
+  footer { background: var(--fondo); border-top: 1px solid var(--linea); }
+  footer div {
+    max-width: var(--max); margin: 0 auto; padding: 28px 24px 40px;
+    display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 16px; color: var(--suave);
+  }
+
+  @media (max-width: 860px) {
+    .portada { grid-template-columns: 1fr; padding-top: 44px; }
+    h1 { font-size: 36px; }
+    .rejilla, .compras { grid-template-columns: 1fr; }
+    .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tabletas { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <div class="portada">
+    <div>
+      <div class="marca">
+        <img src="../../assets/apps/juramento.png" alt="Icono de Juramento" width="72" height="72" />
+        <span>Juramento<small>Examen Ciudadanía</small></span>
+      </div>
+      <h1>Prepare en español su entrevista de ciudadanía</h1>
+      <div class="filete"></div>
+      <p class="lema">Las 128 preguntas del examen de 2025, la Parte 9 del N-400, la lectura, el dictado y la entrevista con voz. Practique como el día de la cita, a su ritmo y sin prisas.</p>
+      <div class="tiendas" id="tiendas">
+        <!-- Al publicarse, cambiar cada <span class="pronto"> por su enlace y quitar el rótulo:
+        <a href="https://play.google.com/store/apps/details?id=com.rafaelge.juramento"><img src="../../assets/badges/google-play.png" alt="Disponible en Google Play" /></a>
+        <a href="https://apps.apple.com/us/app/id6847889000"><img src="../../assets/badges/app-store.svg" alt="Descárgalo en el App Store" /></a>
+        -->
+        <span class="pronto"><img src="../../assets/badges/google-play.png" alt="Google Play (próximamente)" /></span>
+        <span class="pronto"><img src="../../assets/badges/app-store.svg" alt="App Store (próximamente)" /></span>
+        <span class="rotulo">Próximamente</span>
+      </div>
+      <p class="nota">Un solo pago, sin suscripción ni anuncios. Para móvil, tableta y plegable, en Android, iPhone y iPad.</p>
+      <p class="aviso-portada">Guía de estudio independiente. No es una app del Gobierno de EE. UU. ni de USCIS, y no es asesoría legal.</p>
+    </div>
+    <div class="trio">
+      <img src="img/movil-01-hoy.jpg" alt="Pantalla Hoy con los días que faltan para la cita y la sesión del día" width="603" height="1311" />
+      <img src="img/movil-02-tarjeta.jpg" alt="Tarjeta de la pregunta 2 con la respuesta que debe decir y su pronunciación" width="603" height="1311" />
+      <img src="img/movil-03-la-cita.jpg" alt="La cita: la app reconoce la respuesta hablada" width="603" height="1311" />
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="bloque" id="que-es">
+    <h2>La entrevista entera, no solo un test</h2>
+    <p class="intro">El día de la cita le saludan, le toman juramento, repasan su N-400, le hacen leer y escribir una frase en inglés y le preguntan cívica. Juramento le prepara para todo eso, con el inglés tal y como lo publica USCIS y el español alrededor para entenderlo.</p>
+    <ul class="chips">
+      <li class="c-tinta">Examen de 2025: 128 preguntas</li>
+      <li class="c-ambar">Audio normal y lento</li>
+      <li class="c-sello">Su voz no sale del teléfono</li>
+      <li class="c-alta">Funciona sin conexión</li>
+      <li class="c-alta">Letra grande</li>
+    </ul>
+    <ul class="rejilla">
+      <li><span class="turno">N.º <em>002</em> / 128</span><b>Las 128 preguntas</b><p>Cada una con la respuesta que conviene decir, cómo suena, la traducción al español y las demás respuestas válidas.</p></li>
+      <li><b>La cita, con voz</b><p>El oficial pregunta en voz alta y usted contesta hablando o tocando. Se para a los 12 aciertos o a los 9 fallos, como el examen.</p></li>
+      <li><b>La Parte 9 del N-400</b><p>Qué le están preguntando en cada pregunta de sí o no, explicado en español. Nunca le dice qué contestar ni guarda su respuesta.</p></li>
+      <li><b>Lectura y dictado</b><p>El oficial le dicta una frase y usted la escribe con el teclado o con el dedo. Se corrige como USCIS: las mayúsculas y los puntos no cuentan.</p></li>
+      <li><b>Modo escucha</b><p>Pregunta, pausa y respuesta, una tras otra, también con la pantalla apagada. Para la cocina, el coche o el autobús.</p></li>
+      <li><b>Su estado</b><p>Gobernador, senadores, representante y capital de su estado, con la fecha de revisión y el enlace a la web oficial .gov.</p></li>
+    </ul>
+  </section>
+
+  <section class="banda" id="rutas">
+    <div class="bloque">
+      <h2>¿Qué examen le toca?</h2>
+      <p class="intro">Al empezar elige su caso con una frase, sin dar su edad ni fechas. Se puede cambiar cuando quiera en Ajustes.</p>
+      <ul class="rejilla">
+        <li><b>Entrevista en inglés</b><p>Todo en inglés, con apoyo en español: N-400, lectura, escritura y cívica.</p></li>
+        <li><b>50/20 o 55/15</b><p>Tiene 50 años o más y 20 de residente, o 55 y 15: cívica en español, sin leer ni escribir.</p></li>
+        <li><b>65/20</b><p>Tiene 65 años o más y 20 de residente: las 20 preguntas con asterisco, en español y con letra mayor.</p></li>
+      </ul>
+      <p class="pie-rutas">¿No sabe cuál es la suya? Mírelo en <a href="https://www.uscis.gov/citizenship">uscis.gov</a> o pregunte a un abogado o a un representante acreditado. La app no decide la ruta por nadie.</p>
+    </div>
+  </section>
+
+  <section class="bloque" id="capturas">
+    <h2>Así se ve</h2>
+    <div class="galeria">
+      <figure><img src="img/movil-04-bienvenida.jpg" alt="Elegir el examen que le toca" width="603" height="1311" loading="lazy" /><figcaption>¿Qué examen le toca?</figcaption></figure>
+      <figure><img src="img/movil-05-dictado.jpg" alt="Dictado corregido con la tolerancia de USCIS" width="603" height="1311" loading="lazy" /><figcaption>El dictado</figcaption></figure>
+      <figure><img src="img/movil-06-escucha.jpg" alt="Modo escucha con pausa antes de la respuesta" width="603" height="1311" loading="lazy" /><figcaption>Modo escucha</figcaption></figure>
+      <figure><img src="img/movil-07-progreso.jpg" alt="Progreso de las 128 preguntas" width="603" height="1311" loading="lazy" /><figcaption>Su progreso</figcaption></figure>
+    </div>
+    <h3 class="sub">En la tableta y el iPad, de lado</h3>
+    <div class="tabletas">
+      <figure><img src="img/tableta-01-civica.jpg" alt="Las 128 preguntas y la tarjeta de una pregunta en el iPad" width="1600" height="1200" loading="lazy" /><figcaption>Las 128, en dos paneles</figcaption></figure>
+      <figure><img src="img/tableta-02-escucha.jpg" alt="El modo escucha en el iPad" width="1600" height="1200" loading="lazy" /><figcaption>Modo escucha</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="banda" id="precio">
+    <div class="bloque">
+      <h2>Gratis para estudiar, un pago para practicar la entrevista</h2>
+      <div class="compras">
+        <ul>
+          <li><b>Siempre gratis:</b> las 128 preguntas con su audio, la ruta 65/20, las respuestas de su estado y el modo escucha.</li>
+          <li><b>Para probar, gratis:</b> una práctica completa de La cita, las 10 primeras preguntas de la Parte 9 y una frase de lectura y de dictado.</li>
+          <li><b>Con el pase:</b> La cita sin límite, la Parte 9 entera, toda la lectura y el dictado, y la sesión de hoy con repaso de lo que falla.</li>
+          <li><b>Sin cuentas, sin anuncios y sin cobros semanales.</b> Se paga una vez y «Restaurar compra» lo recupera en otro teléfono con la misma cuenta de la tienda.</li>
+        </ul>
+        <div class="caja">
+          <ul class="precios">
+            <li><span>Hasta el juramento<br /><small>Pago único</small></span><span>19,99 $</span></li>
+            <li><span>Pase de 30 días<br /><small>No se renueva solo</small></span><span>9,99 $</span></li>
+            <li><span>Pase familiar<br /><small>Solo iPhone y iPad, con En familia</small></span><span>29,99 $</span></li>
+          </ul>
+          <p style="margin:0">Precios en EE. UU., en dólares. Los cobra Google Play o el App Store, y las devoluciones se piden a la tienda en la que se compró.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="privacidad">
+    <h2>Lo suyo se queda en su teléfono</h2>
+    <ul class="rejilla">
+      <li><b>Sin cuentas</b><p>No pide nombre, correo, número de extranjero ni fecha de nacimiento.</p></li>
+      <li><b>Su voz, en el teléfono</b><p>El reconocimiento funciona en el propio teléfono y la grabación se borra al pasar de pregunta.</p></li>
+      <li><b>Sin analítica ni anuncios</b><p>No hay seguimiento. Su progreso se guarda solo en el teléfono y «Borrar mis datos» lo elimina todo.</p></li>
+    </ul>
+    <p class="pie-rutas">Más detalle en la <a href="privacidad.html">política de privacidad</a>.</p>
+  </section>
+
+  <section class="banda" id="aviso">
+    <div class="bloque">
+      <h2>Aviso importante</h2>
+      <div class="aviso">
+        <p><b>Juramento es una herramienta de estudio independiente.</b> No es una app del Gobierno de Estados Unidos ni de USCIS, ni está afiliada a ellos. No somos abogados ni notarios y no damos asesoría legal. No revisamos su caso ni su formulario.</p>
+        <p>Las traducciones al español son nuestras y no son oficiales: en la entrevista cuenta el inglés de USCIS. Los resultados de la app son una práctica, no una promesa de aprobado.</p>
+        <p>Para su situación personal, hable con un abogado de inmigración o con un representante acreditado. USCIS explica cómo encontrarlos y cómo evitar fraudes en <a href="https://www.uscis.gov/avoid-scams">uscis.gov/avoid-scams</a>.</p>
+      </div>
+      <ul class="fuentes">
+        <li>Preguntas y respuestas de cívica: <a href="https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test">USCIS, «Study for the Test»</a>.</li>
+        <li>Formulario N-400, edición 01/20/25: <a href="https://www.uscis.gov/n-400">uscis.gov/n-400</a>.</li>
+        <li>Ciudadanía en español: <a href="https://www.uscis.gov/es/ciudadania">uscis.gov/es/ciudadania</a>.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <span>© Rafael González Escobar</span>
+    <a href="privacidad.html">Política de privacidad / Privacy</a>
+    <a href="terminos.html">Condiciones de uso / Terms</a>
+    <a href="mailto:rgescobar.studios@gmail.com">Contacto / Support</a>
+  </div>
+</footer>
+</body>
+</html>

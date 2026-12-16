@@ -24,6 +24,7 @@ assets/apps/               iconos de mis apps
 proyectos/android/          logos de los proyectos de cliente
 scripts/gen_og.py          regenera og.png y el touch icon
 scripts/gen_merito_oposiciones.py  páginas de Mérito por oposición (apps/merito/<slug>/, índice, CSS y sitemap)
+scripts/gen_juramento_web.py  capturas, imagen al compartir e icono de la página de Juramento (apps/juramento/img/)
 sitemap.xml, robots.txt
 ```
 
