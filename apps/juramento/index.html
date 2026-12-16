@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Juramento: examen de ciudadanía americana en español</title>
-<meta name="description" content="Prepare en español la entrevista de ciudadanía de EE. UU.: las 128 preguntas del examen de 2025 con audio, la Parte 9 del N-400, lectura, dictado y la entrevista con voz. Sin cuentas y un solo pago. Guía independiente." />
+<meta name="description" content="Prepare en español la entrevista de ciudadanía de EE. UU.: las 128 preguntas del examen de 2025 en PDF gratis (español e inglés) y una app con audio, el N-400, lectura, dictado y la entrevista con voz." />
 <meta name="theme-color" content="#14213D" />
 <link rel="canonical" href="https://rafaelge96.github.io/apps/juramento/" />
 <meta property="og:type" content="website" />
@@ -39,6 +39,54 @@
   "author": { "@type": "Person", "name": "Rafael González Escobar" },
   "image": "https://rafaelge96.github.io/apps/juramento/img/og.jpg",
   "url": "https://rafaelge96.github.io/apps/juramento/"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Cuántas preguntas tiene el examen de ciudadanía 2025?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hay 128 preguntas de cívica para estudiar. En la entrevista, el oficial le hace hasta 20 en inglés y usted tiene que contestar bien 12. Deja de preguntar cuando llega a 12 respuestas correctas o a 9 incorrectas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Me toca el examen de 2025 o el de 2008?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Depende de cuándo presentó el formulario N-400. Si lo presentó el 20 de octubre de 2025 o después, le toca el de 2025 (128 preguntas). Si lo presentó antes, el de 2008 (100 preguntas, 10 en la entrevista y 6 para aprobar)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo hacer el examen de cívica en español?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Solo en algunos casos. Si al presentar el N-400 tiene 50 años o más y 20 de residente permanente, o 55 y 15, puede hacer la cívica en su idioma con un intérprete que usted lleva. Si tiene 65 años o más y 20 de residente, estudia solo 20 preguntas y puede elegir el idioma. Los demás la hacen en inglés."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuáles son las preguntas de 65/20?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Son las 20 preguntas marcadas con asterisco en la lista oficial: 2, 7, 12, 20, 30, 36, 38, 39, 44, 52, 61, 66, 74, 78, 86, 94, 113, 115, 121 y 126. El oficial le hace 10 y necesita 6 bien."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Dónde descargo las 128 preguntas en PDF en español e inglés?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aquí mismo, gratis y sin registrarse: el PDF trae las preguntas y respuestas oficiales de USCIS en inglés con la traducción al español al lado, lo que cambia en 2025 y una hoja para anotar las respuestas de su estado."
+   }
+  }
+ ]
 }
 </script>
 <style>
@@ -174,6 +222,23 @@
   .aviso p:last-child { margin-bottom: 0; }
   .fuentes { margin: 20px 0 0; padding-left: 20px; font-size: 17px; color: var(--suave); }
 
+  /* Las 128 preguntas en PDF, justo debajo de la portada */
+  .pdf { background: var(--fondo); border-bottom: 1px solid var(--linea); }
+  .pdf .bloque { max-width: var(--max); margin: 0 auto; padding: 48px 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+  .pdf h2 { margin-bottom: 8px; }
+  .pdf p { margin: 0; color: var(--suave); }
+  .pdf .acciones { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .descarga {
+    display: inline-flex; align-items: center; gap: 12px; background: var(--ambar); color: #14213d; text-decoration: none;
+    font-weight: 800; font-size: 20px; padding: 16px 26px; border-radius: 999px; min-height: 64px;
+  }
+  .descarga:hover, .descarga:focus-visible { background: #ffc53d; }
+  .descarga:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+  .pdf small { font-size: 16px; color: var(--suave); }
+  .faq details { border-bottom: 1px dashed var(--linea); padding: 14px 0; max-width: 820px; }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 20px; min-height: 32px; }
+  .faq details p { margin: 10px 0 0; color: var(--suave); }
+
   footer { background: var(--fondo); border-top: 1px solid var(--linea); }
   footer div {
     max-width: var(--max); margin: 0 auto; padding: 28px 24px 40px;
@@ -186,6 +251,7 @@
     .rejilla, .compras { grid-template-columns: 1fr; }
     .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tabletas { grid-template-columns: 1fr; }
+    .pdf .bloque { grid-template-columns: 1fr; gap: 20px; }
   }
 </style>
 </head>
@@ -221,6 +287,20 @@
 </header>
 
 <main>
+  <section class="pdf" id="pdf" aria-labelledby="t-pdf">
+    <div class="bloque">
+      <div>
+        <h2 id="t-pdf">Descargue gratis las 128 preguntas en español e inglés</h2>
+        <p>Las preguntas y respuestas oficiales de USCIS del examen de 2025, con la traducción al español al lado, lo que cambia (20 preguntas, 12 aciertos) y una hoja para anotar las respuestas de su estado. Para imprimir, en tamaño Carta.</p>
+      </div>
+      <div class="acciones">
+        <a class="descarga" href="preguntas-ciudadania-2025-espanol-ingles.pdf" download type="application/pdf"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg><span>Descargar el PDF gratis</span></a>
+        <small>27 páginas · sin registrarse</small>
+        <a href="preguntas/">Verlas aquí, en la web</a>
+      </div>
+    </div>
+  </section>
+
   <section class="bloque" id="que-es">
     <h2>La entrevista entera, no solo un test</h2>
     <p class="intro">El día de la cita le saludan, le toman juramento, repasan su N-400, le hacen leer y escribir una frase en inglés y le preguntan cívica. Juramento le prepara para todo eso, con el inglés tal y como lo publica USCIS y el español alrededor para entenderlo.</p>
@@ -233,10 +313,10 @@
     </ul>
     <ul class="rejilla">
       <li><span class="turno">N.º <em>002</em> / 128</span><b>Las 128 preguntas</b><p>Cada una con la respuesta que conviene decir, cómo suena, la traducción al español y las demás respuestas válidas.</p></li>
-      <li><b>La cita, con voz</b><p>El oficial pregunta en voz alta y usted contesta hablando o tocando. Se para a los 12 aciertos o a los 9 fallos, como el examen.</p></li>
+      <li><b>La cita, con voz</b><p>El oficial pregunta en voz alta y usted contesta hablando o tocando. Se para a las 12 respuestas correctas o a las 9 incorrectas, como el examen.</p></li>
       <li><b>La Parte 9 del N-400</b><p>Qué le están preguntando en cada pregunta de sí o no, explicado en español. Nunca le dice qué contestar ni guarda su respuesta.</p></li>
       <li><b>Lectura y dictado</b><p>El oficial le dicta una frase y usted la escribe con el teclado o con el dedo. Se corrige como USCIS: las mayúsculas y los puntos no cuentan.</p></li>
-      <li><b>Modo escucha</b><p>Pregunta, pausa y respuesta, una tras otra, también con la pantalla apagada. Para la cocina, el coche o el autobús.</p></li>
+      <li><b>Modo escucha</b><p>Pregunta, pausa y respuesta, una tras otra, también con la pantalla apagada. Para la cocina, el carro o el autobús.</p></li>
       <li><b>Su estado</b><p>Gobernador, senadores, representante y capital de su estado, con la fecha de revisión y el enlace a la web oficial .gov.</p></li>
     </ul>
   </section>
@@ -301,6 +381,16 @@
     <p class="pie-rutas">Más detalle en la <a href="privacidad.html">política de privacidad</a>.</p>
   </section>
 
+  <section class="bloque faq" id="preguntas-frecuentes" aria-labelledby="t-faq">
+    <h2 id="t-faq">Preguntas frecuentes sobre el examen</h2>
+      <details><summary>¿Cuántas preguntas tiene el examen de ciudadanía 2025?</summary><p>Hay 128 preguntas de cívica para estudiar. En la entrevista, el oficial le hace hasta 20 en inglés y usted tiene que contestar bien 12. Deja de preguntar cuando llega a 12 respuestas correctas o a 9 incorrectas.</p></details>
+      <details><summary>¿Me toca el examen de 2025 o el de 2008?</summary><p>Depende de cuándo presentó el formulario N-400. Si lo presentó el 20 de octubre de 2025 o después, le toca el de 2025 (128 preguntas). Si lo presentó antes, el de 2008 (100 preguntas, 10 en la entrevista y 6 para aprobar).</p></details>
+      <details><summary>¿Puedo hacer el examen de cívica en español?</summary><p>Solo en algunos casos. Si al presentar el N-400 tiene 50 años o más y 20 de residente permanente, o 55 y 15, puede hacer la cívica en su idioma con un intérprete que usted lleva. Si tiene 65 años o más y 20 de residente, estudia solo 20 preguntas y puede elegir el idioma. Los demás la hacen en inglés.</p></details>
+      <details><summary>¿Cuáles son las preguntas de 65/20?</summary><p>Son las 20 preguntas marcadas con asterisco en la lista oficial: 2, 7, 12, 20, 30, 36, 38, 39, 44, 52, 61, 66, 74, 78, 86, 94, 113, 115, 121 y 126. El oficial le hace 10 y necesita 6 bien.</p></details>
+      <details><summary>¿Dónde descargo las 128 preguntas en PDF en español e inglés?</summary><p>Aquí mismo, gratis y sin registrarse: el PDF trae las preguntas y respuestas oficiales de USCIS en inglés con la traducción al español al lado, lo que cambia en 2025 y una hoja para anotar las respuestas de su estado.</p></details>
+    <p class="pie-rutas">Las 128, una a una: <a href="preguntas/">preguntas del examen de ciudadanía 2025 en español e inglés</a>.</p>
+  </section>
+
   <section class="banda" id="aviso">
     <div class="bloque">
       <h2>Aviso importante</h2>
@@ -321,6 +411,7 @@
 <footer>
   <div>
     <span>© Rafael González Escobar</span>
+    <a href="preguntas/">Las 128 preguntas</a>
     <a href="privacidad.html">Política de privacidad / Privacy</a>
     <a href="terminos.html">Condiciones de uso / Terms</a>
     <a href="mailto:rgescobar.studios@gmail.com">Contacto / Support</a>
