@@ -294,6 +294,12 @@ def pagina_web(datos: dict, peso_pdf: str, paginas_pdf: int) -> str:
         "about": {"@type": "Thing", "name": "Examen de cívica para la naturalización de EE. UU. (versión 2025)"},
         "inLanguage": ["en", "es"],
         "educationalLevel": "Adultos",
+        "educationalAlignment": [
+            {"@type": "AlignmentObject", "alignmentType": "educationalSubject",
+             "targetName": "Educación cívica de EE. UU. (gobierno e historia)"},
+            {"@type": "AlignmentObject", "alignmentType": "educationalLevel",
+             "targetName": "Educación de adultos: prueba de naturalización de USCIS"},
+        ],
         "isBasedOn": FUENTES[0][2],
         "url": URL_PAGINA,
         "author": {"@type": "Person", "name": "Rafael González Escobar"},
